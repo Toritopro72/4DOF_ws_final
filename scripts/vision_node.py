@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Nodo de vision: detecta cajas por color (HSV y red MLP simple)
+# y saca su posicion 3D en base_link usando camera_info y TF2.
 import json
 import time
 import numpy as np

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Maquina de estados (FSM) y cinematica inversa analitica para el brazo de 4 GDL.
+# Secuencia: HOME -> DETECTAR -> APROXIMAR -> TOMAR -> TRANSPORTAR -> SOLTAR -> VERIFICAR -> FIN
 import json
 import math
 import time
