@@ -15,7 +15,6 @@ from builtin_interfaces.msg import Duration
 
 
 def ik_vertical(x: float, y: float, z: float, gripper_tip_z: float = 0.08):
-    """Exact analytical IK for the 4-DOF iris_arm keeping gripper vertical (-Z)."""
     q1 = math.atan2(y, x)
     r_w = math.hypot(x, y)
     z_w = (z + gripper_tip_z) - 0.50
@@ -134,7 +133,6 @@ class PickPlaceFSM(Node):
         self.grip_client.wait_for_server()
         self.get_logger().info('Controladores listos. Soltando DetachableJoints iniciales...')
 
-        # Gazebo ya creó los joints fijos; soltarlos ANTES de mover el brazo a HOME
         for _ in range(12):
             for c in ('red', 'green', 'blue'):
                 self.pub_detach[c].publish(Empty())
@@ -195,10 +193,8 @@ class PickPlaceFSM(Node):
                     self.state = 'RECUPERACION'
                     continue
                 self.move_joints(self.grip_client, self.GRIP_JOINTS, self.GRIP_CLOSE, 0.7)
-                # Attach box via Gazebo DetachableJoint
                 for _ in range(3): self.pub_attach[self.target['color']].publish(Empty()); self.sleep_spin(0.05)
                 self.sleep_spin(0.4)
-                # Lift straight up
                 q_lift = ik_vertical(self.target['x'], self.target['y'], 0.24)
                 self.move_joints(self.arm_client, self.ARM_JOINTS, q_lift, 1.4)
                 self.state = 'TRANSPORTAR'
@@ -235,7 +231,6 @@ class PickPlaceFSM(Node):
                     f"Caja {self.target['color'].upper()} colocada en {elapsed:.2f}s "
                     f"({len(self.sorted_colors)}/3)."
                 )
-                # Return to HOME to clear camera FOV before next detection
                 self.move_joints(self.arm_client, self.ARM_JOINTS, self.HOME_Q, 1.8)
                 self.sleep_spin(0.8)
                 if len(self.sorted_colors) >= 3:

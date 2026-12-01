@@ -21,7 +21,7 @@
       <direction>-0.3 0.2 -0.9</direction>
     </light>
 
-    <!-- Ground plane below table -->
+    
     <model name="ground_plane">
       <static>true</static>
       <pose>0 0 -0.75 0 0 0</pose>
@@ -39,7 +39,7 @@
       </link>
     </model>
 
-    <!-- Work Table (top surface at Z = 0.0) -->
+    
     <model name="work_table">
       <static>true</static>
       <link name="table_link">
@@ -55,7 +55,7 @@
             <diffuse>0.82 0.80 0.76 1</diffuse>
           </material>
         </visual>
-        <!-- 4 Legs -->
+        
         <visual name="leg1"><pose>0.72 0.42 -0.40 0 0 0</pose><geometry><box><size>0.06 0.06 0.70</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
         <visual name="leg2"><pose>-0.72 0.42 -0.40 0 0 0</pose><geometry><box><size>0.06 0.06 0.70</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
         <visual name="leg3"><pose>0.72 -0.42 -0.40 0 0 0</pose><geometry><box><size>0.06 0.06 0.70</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
@@ -63,7 +63,7 @@
       </link>
     </model>
 
-    <!-- Colored Drop Zones on -X side -->
+    
     <model name="pad_red">
       <static>true</static>
       <pose>-0.48 -0.18 0.002 0 0 0</pose>
@@ -97,7 +97,7 @@
       </link>
     </model>
 
-    <!-- 3 Colored Boxes on +X Pickup Zone -->
+    
     <model name="box_red">
       <pose>0.50 -0.18 0.031 0 0 0</pose>
       <link name="link">

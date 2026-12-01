@@ -15,13 +15,11 @@ import tf2_geometry_msgs
 
 
 class SyntheticMLPClassifier:
-    """Lightweight 2-layer Neural Network (MLP) trained on synthetic Gazebo color/lighting data."""
 
     CLASSES = ['red', 'green', 'blue']
 
     def __init__(self):
         rng = np.random.default_rng(42)
-        # Generate synthetic RGB+HSV normalized features under varied Gazebo lighting
         X_list, y_list = [], []
         base_rgbs = [
             np.array([0.90, 0.10, 0.10]),  # red
@@ -38,7 +36,6 @@ class SyntheticMLPClassifier:
         X = np.array(X_list, dtype=np.float64)
         y = np.array(y_list, dtype=np.int64)
 
-        # 3 -> 12 -> 3 MLP trained via gradient descent
         self.W1 = rng.normal(0, 0.5, size=(3, 12))
         self.b1 = np.zeros(12)
         self.W2 = rng.normal(0, 0.5, size=(12, 3))
@@ -154,7 +151,6 @@ class VisionNode(Node):
             u = M['m10'] / M['m00']
             v = M['m01'] / M['m00']
 
-            # AI classification on ROI mean RGB
             t_ai0 = time.perf_counter()
             roi_rgb = rgb[y_px:y_px + h_px, x_px:x_px + w_px]
             mean_rgb = roi_rgb.reshape(-1, 3).mean(axis=0) / 255.0
@@ -165,7 +161,6 @@ class VisionNode(Node):
             if ai_label == classic_label:
                 self.agreements += 1
 
-            # Project pixel (u, v) to 3D in camera_optical_frame
             depth = self.camera_height - self.box_center_z
             pt_cam = PointStamped()
             pt_cam.header.frame_id = 'camera_optical_frame'
@@ -181,7 +176,6 @@ class VisionNode(Node):
             except Exception:
                 continue
 
-            # Broadcast TF frame for detected object
             t_msg = TransformStamped()
             t_msg.header.stamp = self.get_clock().now().to_msg()
             t_msg.header.frame_id = 'base_link'
@@ -225,12 +219,10 @@ class VisionNode(Node):
                 f'[CV vs IA] Classic HSV: {avg_c:.2f} ms | MLP AI: {avg_a:.3f} ms | Agreement: {acc:.1f}% | Active boxes: {len(detections)}'
             )
 
-        # Publish JSON detections
         out_msg = String()
         out_msg.data = json.dumps(detections)
         self.pub_objects.publish(out_msg)
 
-        # Publish RViz MarkerArray
         ma = MarkerArray()
         clear_m = Marker()
         clear_m.action = Marker.DELETEALL
@@ -254,7 +246,6 @@ class VisionNode(Node):
             ma.markers.append(m)
         self.pub_markers.publish(ma)
 
-        # Publish debug image
         dbg = Image()
         dbg.header = msg.header
         dbg.height, dbg.width = bgr.shape[:2]

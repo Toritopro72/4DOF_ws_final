@@ -3,7 +3,7 @@
 <package format="3">
   <name>iris_arm_ros2</name>
   <version>1.0.0</version>
-  <description>4-DOF Iris Arm autonomous color-sorting workcell in ROS 2, Gazebo and RViz 2.</description>
+  <description>Celda de trabajo autonoma con manipulador de 4 GDL en ROS 2, Gazebo y RViz 2.</description>
   <maintainer email="ivan.valenciano6117@alumnos.udg.mx">Ivan Alejandro Valenciano Toro</maintainer>
   <license>MIT</license>
 
