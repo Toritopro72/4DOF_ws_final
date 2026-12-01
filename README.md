@@ -2,7 +2,7 @@
 
 Sistema autónomo en simulación para detección, clasificación por color (rojo, verde y azul) y reubicación de objetos con un manipulador de 4 GDL.
 
-Como base mecánica y cinemática se utilizó el modelo URDF *open-source* **Iris** (originalmente en ROS 1), migrado y adaptado a **ROS 2 + Gazebo + `ros2_control`**, con cámara cenital (*eye-to-hand*), visión clásica (HSV) comparada con una red neuronal MLP entrenada con datos sintéticos, cinemática inversa analítica y máquina de estados finitos (FSM).
+El diseño cinemático del brazo se inspiró en la arquitectura antropomórfica *open-source* tipo **Iris**, desarrollándose e implementándose en formato Xacro para **ROS 2 + Gazebo + `ros2_control`**, junto con la celda de trabajo, cámara cenital (*eye-to-hand*), nodo de percepción (HSV clásico + red neuronal MLP), cinemática inversa analítica y máquina de estados finitos (FSM).
 
 ## Compilación y ejecución
 ```bash
