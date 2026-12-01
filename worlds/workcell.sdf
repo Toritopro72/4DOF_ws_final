@@ -1,0 +1,153 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="iris_workcell">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+
+    <!-- Ground plane below table -->
+    <model name="ground_plane">
+      <static>true</static>
+      <pose>0 0 -0.75 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material>
+            <ambient>0.6 0.6 0.6 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Work Table (top surface at Z = 0.0) -->
+    <model name="work_table">
+      <static>true</static>
+      <link name="table_link">
+        <collision name="top_col">
+          <pose>0 0 -0.025 0 0 0</pose>
+          <geometry><box><size>1.6 1.0 0.05</size></box></geometry>
+        </collision>
+        <visual name="top_vis">
+          <pose>0 0 -0.025 0 0 0</pose>
+          <geometry><box><size>1.6 1.0 0.05</size></box></geometry>
+          <material>
+            <ambient>0.82 0.80 0.76 1</ambient>
+            <diffuse>0.82 0.80 0.76 1</diffuse>
+          </material>
+        </visual>
+        <!-- 4 Legs -->
+        <visual name="leg1"><pose>0.72 0.42 -0.40 0 0 0</pose><geometry><box><size>0.06 0.06 0.70</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+        <visual name="leg2"><pose>-0.72 0.42 -0.40 0 0 0</pose><geometry><box><size>0.06 0.06 0.70</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+        <visual name="leg3"><pose>0.72 -0.42 -0.40 0 0 0</pose><geometry><box><size>0.06 0.06 0.70</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+        <visual name="leg4"><pose>-0.72 -0.42 -0.40 0 0 0</pose><geometry><box><size>0.06 0.06 0.70</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Colored Drop Zones on -X side -->
+    <model name="pad_red">
+      <static>true</static>
+      <pose>-0.48 -0.18 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.14 0.14 0.004</size></box></geometry>
+          <material><ambient>0.85 0.1 0.1 1</ambient><diffuse>0.85 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pad_green">
+      <static>true</static>
+      <pose>-0.48 0.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.14 0.14 0.004</size></box></geometry>
+          <material><ambient>0.1 0.8 0.15 1</ambient><diffuse>0.1 0.8 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pad_blue">
+      <static>true</static>
+      <pose>-0.48 0.18 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="vis">
+          <geometry><box><size>0.14 0.14 0.004</size></box></geometry>
+          <material><ambient>0.1 0.2 0.9 1</ambient><diffuse>0.1 0.2 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 3 Colored Boxes on +X Pickup Zone -->
+    <model name="box_red">
+      <pose>0.50 -0.18 0.031 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia><ixx>3e-5</ixx><iyy>3e-5</iyy><izz>3e-5</izz></inertia>
+        </inertial>
+        <collision name="col">
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+          <material><ambient>0.95 0.08 0.08 1</ambient><diffuse>0.95 0.08 0.08 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="box_green">
+      <pose>0.50 0.0 0.031 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia><ixx>3e-5</ixx><iyy>3e-5</iyy><izz>3e-5</izz></inertia>
+        </inertial>
+        <collision name="col">
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+          <material><ambient>0.08 0.90 0.12 1</ambient><diffuse>0.08 0.90 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="box_blue">
+      <pose>0.50 0.18 0.031 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia><ixx>3e-5</ixx><iyy>3e-5</iyy><izz>3e-5</izz></inertia>
+        </inertial>
+        <collision name="col">
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+          <material><ambient>0.08 0.18 0.95 1</ambient><diffuse>0.08 0.18 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

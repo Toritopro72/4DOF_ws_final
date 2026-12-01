@@ -1,0 +1,330 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="iris_arm">
+
+  <material name="silver">
+    <color rgba="0.75 0.75 0.75 1.0"/>
+  </material>
+  <material name="dark_gray">
+    <color rgba="0.25 0.25 0.28 1.0"/>
+  </material>
+  <material name="camera_black">
+    <color rgba="0.1 0.1 0.1 1.0"/>
+  </material>
+
+  <link name="world"/>
+
+  <!-- ================= 4-DOF IRIS ARM (from mybot.urdf) ================= -->
+  <link name="base_link">
+    <inertial>
+      <mass value="5.0"/>
+      <origin rpy="0 0 0" xyz="0 0 0.025"/>
+      <inertia ixx="0.0135" iyy="0.0135" izz="0.025" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><cylinder length="0.05" radius="0.1"/></geometry>
+      <material name="dark_gray"/>
+      <origin rpy="0 0 0" xyz="0 0 0.025"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.05" radius="0.1"/></geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.025"/>
+    </collision>
+  </link>
+
+  <joint name="fixed" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+  </joint>
+
+  <link name="torso">
+    <inertial>
+      <mass value="1.0"/>
+      <origin rpy="0 0 0" xyz="0 0 0.25"/>
+      <inertia ixx="0.02146" iyy="0.02146" izz="0.00125" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><cylinder length="0.5" radius="0.05"/></geometry>
+      <material name="silver"/>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.25"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.5" radius="0.05"/></geometry>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.25"/>
+    </collision>
+  </link>
+
+  <joint name="hip" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit velocity="2.0" effort="50.0" lower="-3.1416" upper="3.1416"/>
+    <dynamics damping="1.0" friction="0.1"/>
+    <parent link="base_link"/>
+    <child link="torso"/>
+    <origin rpy="0 0 0" xyz="0 0 0.05"/>
+  </joint>
+
+  <link name="upper_arm">
+    <inertial>
+      <mass value="1.0"/>
+      <origin rpy="0 0 0" xyz="0 0 0.2"/>
+      <inertia ixx="0.01396" iyy="0.01396" izz="0.00125" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><cylinder length="0.4" radius="0.05"/></geometry>
+      <material name="silver"/>
+      <origin rpy="0 0 0" xyz="0 0 0.2"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.4" radius="0.05"/></geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.2"/>
+    </collision>
+  </link>
+
+  <joint name="shoulder" type="revolute">
+    <axis xyz="0 1 0"/>
+    <limit velocity="2.0" effort="50.0" lower="-1.5708" upper="1.5708"/>
+    <dynamics damping="1.0" friction="0.1"/>
+    <parent link="torso"/>
+    <child link="upper_arm"/>
+    <origin rpy="0 1.5708 0" xyz="0.0 -0.1 0.45"/>
+  </joint>
+
+  <link name="lower_arm">
+    <inertial>
+      <mass value="1.0"/>
+      <origin rpy="0 0 0" xyz="0 0 0.2"/>
+      <inertia ixx="0.01396" iyy="0.01396" izz="0.00125" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><cylinder length="0.4" radius="0.05"/></geometry>
+      <material name="silver"/>
+      <origin rpy="0 0 0" xyz="0 0 0.2"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.4" radius="0.05"/></geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.2"/>
+    </collision>
+  </link>
+
+  <joint name="elbow" type="revolute">
+    <axis xyz="0 1 0"/>
+    <limit velocity="2.0" effort="50.0" lower="-2.2" upper="2.2"/>
+    <dynamics damping="1.0" friction="0.1"/>
+    <parent link="upper_arm"/>
+    <child link="lower_arm"/>
+    <origin rpy="0 0 0" xyz="0.0 0.1 0.35"/>
+  </joint>
+
+  <link name="hand">
+    <inertial>
+      <mass value="0.3"/>
+      <inertia ixx="0.00042" iyy="0.00042" izz="0.00042" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.05 0.05 0.05"/></geometry>
+      <material name="dark_gray"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.05 0.05 0.05"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="wrist" type="revolute">
+    <axis xyz="0 1 0"/>
+    <limit velocity="2.0" effort="30.0" lower="-3.1416" upper="3.1416"/>
+    <dynamics damping="0.5" friction="0.05"/>
+    <parent link="lower_arm"/>
+    <child link="hand"/>
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.425"/>
+  </joint>
+
+  <link name="left_gripper_base">
+    <inertial>
+      <mass value="0.02"/>
+      <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.01 0.01 0.025"/></geometry>
+      <material name="silver"/>
+    </visual>
+  </link>
+
+  <joint name="l_g_base" type="revolute">
+    <axis xyz="1 0 0"/>
+    <limit velocity="2.0" effort="30.0" lower="0.0" upper="0.5236"/>
+    <origin rpy="-0.9162 0 0" xyz="0 0.02 0.035"/>
+    <parent link="hand"/>
+    <child link="left_gripper_base"/>
+  </joint>
+
+  <link name="right_gripper_base">
+    <inertial>
+      <mass value="0.02"/>
+      <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.01 0.01 0.025"/></geometry>
+      <material name="silver"/>
+    </visual>
+  </link>
+
+  <joint name="r_g_base" type="revolute">
+    <axis xyz="1 0 0"/>
+    <limit velocity="2.0" effort="30.0" lower="-0.5236" upper="0.0"/>
+    <origin rpy="0.9162 0 0" xyz="0 -0.02 0.035"/>
+    <parent link="hand"/>
+    <child link="right_gripper_base"/>
+  </joint>
+
+  <link name="left_gripper_finger">
+    <inertial>
+      <mass value="0.02"/>
+      <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.01 0.01 0.055"/></geometry>
+      <material name="silver"/>
+    </visual>
+  </link>
+
+  <joint name="l_g_finger" type="fixed">
+    <origin rpy="0.3926 0 0" xyz="0 -0.01 0.03"/>
+    <parent link="left_gripper_base"/>
+    <child link="left_gripper_finger"/>
+  </joint>
+
+  <link name="right_gripper_finger">
+    <inertial>
+      <mass value="0.02"/>
+      <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.01 0.01 0.055"/></geometry>
+      <material name="silver"/>
+    </visual>
+  </link>
+
+  <joint name="r_g_finger" type="fixed">
+    <origin rpy="-0.3926 0 0" xyz="0 0.01 0.03"/>
+    <parent link="right_gripper_base"/>
+    <child link="right_gripper_finger"/>
+  </joint>
+
+  <!-- ================= OVERHEAD EYE-TO-HAND CAMERA ================= -->
+  <link name="camera_link">
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.04 0.08 0.04"/></geometry>
+      <material name="camera_black"/>
+    </visual>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="world"/>
+    <child link="camera_link"/>
+    <origin rpy="0 1.57079632679 0" xyz="0.50 0.0 0.95"/>
+  </joint>
+
+  <link name="camera_optical_frame"/>
+
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin rpy="-1.57079632679 0 -1.57079632679" xyz="0 0 0"/>
+  </joint>
+
+  <gazebo reference="camera_link">
+    <sensor name="overhead_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <visualize>true</visualize>
+      <topic>camera/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.15</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>5.0</far>
+        </clip>
+        <optical_frame_id>camera_optical_frame</optical_frame_id>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <!-- ================= ROS 2 CONTROL ================= -->
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="hip">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="shoulder">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="elbow">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="wrist">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="l_g_base">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="r_g_base">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find iris_arm_ros2)/config/controllers.yaml</parameters>
+    </plugin>
+
+    <!-- DetachableJoint plugins for reliable grasping of the 3 boxes -->
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>hand</parent_link>
+      <child_model>box_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/attach_box_red</attach_topic>
+      <detach_topic>/detach_box_red</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>hand</parent_link>
+      <child_model>box_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/attach_box_green</attach_topic>
+      <detach_topic>/detach_box_green</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>hand</parent_link>
+      <child_model>box_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/attach_box_blue</attach_topic>
+      <detach_topic>/detach_box_blue</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+  </gazebo>
+
+</robot>
